@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitud de Eliminación de Datos — ResenasApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1a18;
+      --ink-2: #4a4a46;
+      --ink-3: #8a8a84;
+      --paper: #faf8f3;
+      --paper-2: #f0ede4;
+      --accent: #2d5c3f;
+      --accent-light: #e8f0ea;
+      --accent-mid: #a8d5b5;
+      --rule: #d8d4c8;
+      --danger: #8b2020;
+      --danger-bg: #fdf0f0;
+      --danger-border: #f0c0c0;
+      --success: #1a5c32;
+      --success-bg: #eaf4ee;
+      --success-border: #a8d5b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .topbar {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 10px 24px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding: 48px 24px 40px;
+      text-align: center;
+      background: var(--paper);
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--danger-border);
+    }
+
+    header h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    header h1 span { color: var(--danger); }
+
+    .header-meta {
+      font-size: 14px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .dot { width: 3px; height: 3px; background: var(--rule); border-radius: 50%; display: inline-block; }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Info strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 40px 0 0;
+    }
+
+    .info-card {
+      background: var(--paper-2);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      font-size: 20px;
+      line-height: 1;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .info-card span {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Warning box */
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 32px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .warning-box .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    .warning-box p {
+      font-size: 14px;
+      color: var(--danger);
+      line-height: 1.55;
+    }
+
+    .warning-box strong { font-weight: 500; }
+
+    /* Form */
+    .form-section {
+      margin-top: 36px;
+    }
+
+    .form-section h2 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    label .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    label .hint {
+      font-weight: 400;
+      color: var(--ink-3);
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    /* Checkbox */
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-field label {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-2);
+      cursor: pointer;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .checkbox-field label a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 28px 0;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--danger);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover { background: #6e1818; }
+    .btn-submit:active { transform: scale(0.99); }
+
+    .btn-submit svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .success-msg .check {
+      width: 48px;
+      height: 48px;
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .success-msg .check svg {
+      width: 22px; height: 22px;
+      fill: none; stroke: var(--success);
+      stroke-width: 2.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .success-msg h3 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+
+    .success-msg p {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    /* Privacy note */
+    .privacy-note {
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--paper-2);
+      border-radius: 8px;
+    }
+
+    .privacy-note p {
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    .privacy-note a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      header { padding: 32px 16px 28px; }
+      .container { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">ResenasApp — Solicitud de Eliminación de Datos</div>
+
+  <header>
+    <div class="app-badge">
+      &#x1F5D1; Derecho al olvido
+    </div>
+    <h1>Eliminación de <span>Datos</span></h1>
+    <div class="header-meta">
+      <span>ResenasApp</span>
+      <span class="dot"></span>
+      <span>Respuesta en máximo 30 días</span>
+      <span class="dot"></span>
+      <span>Sin costo</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="info-strip">
+      <div class="info-card">
+        <div class="info-icon">&#x1F4CB;</div>
+        <div>
+          <strong>Completa el formulario</strong>
+          <span>Con tu correo y tipo de solicitud</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">&#x2709;&#xFE0F;</div>
+        <div>
+          <strong>Recibimos tu solicitud</strong>
+          <span>Te confirmamos por correo</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">&#x2705;</div>
+        <div>
+          <strong>Procesamos en 30 días</strong>
+          <span>Conforme a Play Store y GDPR</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="icon">&#x26A0;&#xFE0F;</div>
+      <p><strong>Importante:</strong> ResenasApp almacena datos únicamente de forma local en tu dispositivo. Para eliminar todos tus datos de inmediato, puedes desinstalar la aplicación. Este formulario es para solicitudes formales o si tienes dudas sobre datos adicionales.</p>
+    </div>
+
+    <div class="form-section">
+      <h2>Formulario de solicitud</h2>
+
+      <!--
+        INSTRUCCIONES PARA EL DESARROLLADOR:
+        1. Ve a https://formspree.io y crea una cuenta gratuita.
+        2. Crea un nuevo formulario y copia tu "Form ID" (ej: xpzgwkab).
+        3. Reemplaza "TU_FORM_ID" en la línea action="https://formspree.io/f/TU_FORM_ID"
+        4. Formspree enviará cada solicitud a tu correo registrado.
+      -->
+      <form id="delete-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+
+        <div class="field">
+          <label for="nombre">Nombre completo <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan García" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">
+            Correo electrónico <span class="req">*</span>
+            <span class="hint">— usado para identificarte y confirmarte la solicitud</span>
+          </label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo de solicitud <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="tipo" name="tipo_solicitud" required>
+              <option value="" disabled selected>Selecciona una opción…</option>
+              <option value="eliminacion_total">Eliminación total de mis datos</option>
+              <option value="eliminacion_parcial">Eliminación parcial de datos específicos</option>
+              <option value="consulta">Consulta sobre qué datos se almacenan</option>
+              <option value="rectificacion">Corrección o rectificación de datos</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="descripcion">
+            Descripción de la solicitud
+            <span class="hint">— opcional, pero ayuda a procesarla mejor</span>
+          </label>
+          <textarea id="descripcion" name="descripcion" placeholder="Describe qué datos deseas eliminar o cualquier detalle adicional…"></textarea>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="acepto" name="acepto_politica" value="si" required />
+          <label for="acepto">
+            He leído y acepto la <a href="politica-privacidad-resenasapp.html" target="_blank">Política de Privacidad</a> y entiendo que esta acción es irreversible.
+          </label>
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn-submit">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Enviar solicitud de eliminación
+        </button>
+
+      </form>
+
+      <div class="success-msg" id="success-msg">
+        <div class="check">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Solicitud recibida</h3>
+        <p>Hemos recibido tu solicitud y te confirmaremos por correo electrónico. La procesaremos dentro de los próximos 30 días hábiles.</p>
+      </div>
+
+    </div>
+
+    <div class="privacy-note">
+      <p>Tu solicitud es procesada conforme a nuestra <a href="politica-privacidad-resenasapp.html" target="_blank">Política de Privacidad</a> y los derechos reconocidos por el Reglamento General de Protección de Datos (GDPR) y la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México). Los datos de este formulario se usan únicamente para gestionar tu solicitud.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 ResenasApp — Daniel Zapata. &nbsp;|&nbsp; <a href="politica-privacidad-resenasapp.html">Política de Privacidad</a></p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('delete-form');
+    const successMsg = document.getElementById('success-msg');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Enviando…';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          btn.textContent = 'Error al enviar. Inténtalo de nuevo.';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        btn.textContent = 'Error de conexión. Inténtalo de nuevo.';
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
